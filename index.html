@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Dopamine Detox Tracker — Starter</title>
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#0b1220"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>Dopamine Detox Tracker</h1>
+  <button id="themeToggle" aria-label="Toggle theme">🌗</button>
+</header>
+
+<main id="app">
+  <nav class="nav">
+    <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+    <button class="nav-btn" data-view="log">Log</button>
+    <button class="nav-btn" data-view="progress">Progress</button>
+    <button class="nav-btn" data-view="settings">Settings</button>
+  </nav>
+
+  <section id="dashboard" class="view">
+    <div class="card phase-card">
+      <div>
+        <div class="small">Current Phase</div>
+        <h2 id="phaseTitle">Phase 1 — Controlled Cut</h2>
+        <div class="muted" id="phaseCountdown">Week 1 • Days left: 28</div>
+      </div>
+      <div class="phase-progress">
+        <div class="progress-label">Hentai goal</div>
+        <div class="progress-bar"><div id="hentaiProg" style="width:35%"></div></div>
+        <div class="progress-meta"><span id="hentaiText">35% of target</span></div>
+      </div>
+    </div>
+
+    <div class="card checklist">
+      <h3>Today</h3>
+      <div class="check-row"><label><input type="checkbox" id="noHentaiChk"> No hentai today</label></div>
+      <div class="check-row"><label><input type="checkbox" id="intimacyChk"> Intimacy/session</label></div>
+      <div class="check-row"><label><input type="checkbox" id="workoutChk"> Workout (weights)</label></div>
+      <div class="check-row"><label><input type="checkbox" id="proteinChk"> Protein target hit</label></div>
+      <div class="check-row"><label><input type="checkbox" id="sleepChk"> Sleep goal hit</label></div>
+      <div class="actions">
+        <button id="saveToday">Save today</button>
+        <button id="logRelapse" class="danger">Report relapse</button>
+      </div>
+    </div>
+
+    <div class="card quick-stats">
+      <div>
+        <div class="small">Weekly summary</div>
+        <div id="weeklySummary">Hentai: 3 sessions • Intimacy: 2 • Workouts: 3</div>
+      </div>
+      <div>
+        <button id="checkpointBtn">Run checkpoint</button>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="log" class="view hidden">
+    <div class="card">
+      <h3>Quick Log</h3>
+      <form id="quickLogForm">
+        <div class="form-row">
+          <label>Hentai used? 
+            <select id="hUsed"><option value="no">No</option><option value="yes">Yes</option></select>
+          </label>
+        </div>
+        <div class="form-row hidden" id="hDetail">
+          <input id="hDur" type="number" min="1" placeholder="Duration (min)" />
+          <input id="hMood" placeholder="Mood / trigger (short)" />
+        </div>
+        <div class="form-row">
+          <label><input type="checkbox" id="logIntimacy"> Intimacy/session</label>
+        </div>
+        <div class="form-row">
+          <label><input type="checkbox" id="logWorkout"> Workout</label>
+        </div>
+        <div class="form-row">
+          <label>Sleep hours: <input id="logSleep" type="number" min="0" max="16" step="0.5" /></label>
+        </div>
+        <div class="form-row">
+          <button id="submitLog">Save log</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Relapse Log</h3>
+      <ul id="relapseList" class="list"></ul>
+    </div>
+  </section>
+
+  <section id="progress" class="view hidden">
+    <div class="card">
+      <h3>Progress Charts</h3>
+      <canvas id="chartH" height="160"></canvas>
+    </div>
+    <div class="card">
+      <h3>Waist & Weight</h3>
+      <div class="form-row">
+        <label>Enter waist (cm): <input id="waist" type="number" min="50" max="200" /></label>
+        <label>Enter weight (kg): <input id="weight" type="number" min="30" max="250" step="0.1" /></label>
+        <button id="savePhys">Save</button>
+      </div>
+      <ul id="physList" class="list"></ul>
+    </div>
+  </section>
+
+  <section id="settings" class="view hidden">
+    <div class="card">
+      <h3>Settings</h3>
+      <div class="form-row"><button id="resetData" class="danger">Reset all data</button></div>
+      <div class="muted">This app stores data locally on your device only.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <div>Built for you. No cloud. Private.</div>
+  <div class="muted small">Tip: Add to Home Screen to install.</div>
+</footer>
+
+<!-- Chart.js CDN (used for charts) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
